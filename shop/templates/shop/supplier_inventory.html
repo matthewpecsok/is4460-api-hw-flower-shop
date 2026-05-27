@@ -1,0 +1,52 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Supplier | Flower Shop Staff{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">External supplier</p>
+        <h1>Supplier</h1>
+    </div>
+    <a class="button button-secondary" href="{% url 'inventory' %}">Inventory</a>
+</section>
+
+{% if load_error %}
+    <div class="message error">{{ load_error }}</div>
+{% endif %}
+
+<section class="table-wrap" aria-label="Supplier inventory">
+    <table>
+        <thead>
+            <tr>
+                <th>Flower</th>
+                <th>Supplier quantity</th>
+                <th>Unit cost</th>
+                <th>Purchase</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in inventory %}
+                <tr>
+                    <td class="strong">{{ item.type_of_flower }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.cost|floatformat:2 }}</td>
+                    <td>
+                        <form class="purchase-form" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="id" value="{{ item.id }}">
+                            <label class="sr-only" for="quantity-{{ item.id }}">Quantity</label>
+                            <input id="quantity-{{ item.id }}" name="quantity" type="number" min="1" max="{{ item.quantity }}" value="1" required>
+                            <button class="button button-primary" type="submit">Purchase</button>
+                        </form>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td class="empty" colspan="4">No supplier inventory available.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

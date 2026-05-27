@@ -1,0 +1,59 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Inventory | Flower Shop Staff{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Purchased stock</p>
+        <h1>Inventory</h1>
+    </div>
+    <a class="button button-primary" href="{% url 'supplier' %}">Supplier</a>
+</section>
+
+<section class="metrics" aria-label="Inventory totals">
+    <div>
+        <span>Inventory rows</span>
+        <strong>{{ inventory|length }}</strong>
+    </div>
+    <div>
+        <span>Available stems</span>
+        <strong>{{ total_stems }}</strong>
+    </div>
+    <div>
+        <span>Total spend</span>
+        <strong>${{ total_spend|floatformat:2 }}</strong>
+    </div>
+</section>
+
+<section class="table-wrap" aria-label="Purchased inventory">
+    <table>
+        <thead>
+            <tr>
+                <th>Flower</th>
+                <th>Available</th>
+                <th>Unit cost</th>
+                <th>Purchase total</th>
+                <th>Supplier ID</th>
+                <th>Purchased</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in inventory %}
+                <tr>
+                    <td class="strong">{{ item.type_of_flower }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.cost|floatformat:2 }}</td>
+                    <td>${{ item.total_value|floatformat:2 }}</td>
+                    <td>{{ item.supplier_inventory_id|default:"-" }}</td>
+                    <td>{{ item.purchased_at|date:"M j, Y g:i A" }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td class="empty" colspan="6">No purchased inventory yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

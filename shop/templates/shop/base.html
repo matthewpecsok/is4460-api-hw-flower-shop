@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Flower Shop Staff{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'shop/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'inventory' %}">Flower Shop Staff</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a class="{% if request.resolver_match.url_name == 'inventory' %}is-active{% endif %}" href="{% url 'inventory' %}">Inventory</a>
+            <a class="{% if request.resolver_match.url_name == 'supplier' %}is-active{% endif %}" href="{% url 'supplier' %}">Supplier</a>
+            {% if user.is_staff %}
+                <a href="{% url 'admin:index' %}">Admin</a>
+            {% endif %}
+        </nav>
+        {% if user.is_authenticated %}
+            <div class="user-area">
+                <span>{{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="button button-ghost" type="submit">Sign out</button>
+                </form>
+            </div>
+        {% endif %}
+    </header>
+
+    <main class="page">
+        {% if messages %}
+            <div class="messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

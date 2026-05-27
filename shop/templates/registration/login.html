@@ -1,0 +1,25 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Employee Login | Flower Shop Staff{% endblock %}
+
+{% block content %}
+<section class="auth-panel">
+    <div>
+        <p class="eyebrow">Employee access</p>
+        <h1>Sign in</h1>
+    </div>
+
+    {% if form.errors %}
+        <div class="message error">Check your username and password.</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+        <label for="{{ form.password.id_for_label }}">Password</label>
+        {{ form.password }}
+        <button class="button button-primary" type="submit">Sign in</button>
+    </form>
+</section>
+{% endblock %}
